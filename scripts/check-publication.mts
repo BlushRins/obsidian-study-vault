@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { TextDecoder } from 'node:util';
 
 const allowed = new Set([
-  '.gitattributes', '.gitignore', '.githooks/pre-commit',
+  '.github/workflows/publication-check.yml', '.gitattributes', '.gitignore', '.githooks/pre-commit',
   'CC0-1.0.txt', 'README.md', 'publication-manifest.json',
   'notes/linked-list-nodes.md', 'notes/linked-list-insertion.md',
   'templates.md', 'scripts/check-publication.mts',
@@ -57,6 +57,9 @@ for (const file of [...expected].sort()) {
   const text = decoder.decode(blob);
   if (createHash('sha256').update(blob).digest('hex') !== record.sha256) {
     throw new Error(`Content changed since review: ${JSON.stringify(file)}`);
+  }
+  if (file.startsWith('notes/') && (/\[\[[^\n]+?\]\]/.test(text) || /(?:\/home\/|\/Users\/|[A-Z]:\\Users\\)[^\s/\\]+/.test(text))) {
+    throw new Error(`Private vault link or local home path found in ${JSON.stringify(file)}.`);
   }
   if (credentialPatterns.some(pattern => pattern.test(text))) {
     throw new Error(`Credential-shaped value found in ${JSON.stringify(file)}.`);

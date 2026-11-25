@@ -18,8 +18,12 @@ If the insertion function must update the caller's head pointer, give it the add
 For a nonempty list, walk a cursor until it points to the last node, then connect that node to the new one:
 
 ```c
-last->next = new_node;
+struct Node *last = head;
+while (last->next != NULL) {
+    last = last->next;
+}
 new_node->next = NULL;
+last->next = new_node;
 ```
 
 The empty-list case is different: there is no last node, so the new node becomes the head.
@@ -27,7 +31,7 @@ The empty-list case is different: there is no last node, so the new node becomes
 ## Before changing links
 
 1. Decide whether the list is empty.
-2. Allocate a node and initialize its value and `next` pointer.
+2. Allocate a node, check that `malloc` succeeded, and then initialize its value and `next` pointer.
 3. Preserve the existing chain before replacing a link.
 4. Update `head` when the first node changes.
 5. Release any removed node exactly once, after preserving the next address.

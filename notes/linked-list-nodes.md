@@ -28,6 +28,6 @@ Dynamically allocated nodes remain allocated until the program releases them wit
 ## Quick checks
 
 - Empty list: `head == NULL`.
-- One-node list: `head->next == NULL`.
+- One-node list: `head != NULL && head->next == NULL`.
 - End of list: the current node's `next == NULL`.
 - If changing the first node, update the caller's `head` pointer.

@@ -18,4 +18,4 @@ The original study notes in `notes/` are dedicated to the public domain under [C
 
 A local pre-commit hook permits only the exact files listed in `publication-manifest.json` with the listed SHA-256 hashes. It blocks unlisted files, binary content, attachments, credentials matching its checks, and changed content until the manifest is deliberately reviewed and regenerated. File screening is a safeguard, not a legal determination.
 
-To verify the staged publication, run `node scripts/check-publication.mts`.
+Use Node.js 24 or later. From the repository root, enable the hook with `git config core.hooksPath .githooks` and verify the staged publication with `node scripts/check-publication.mts`. GitHub Actions runs the same check on pushes and pull requests.
